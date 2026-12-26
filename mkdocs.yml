@@ -12,3 +12,40 @@ markdown_extensions:
   - attr_list
   - toc:
       permalink: true
+
+nav:
+  - Home: index.md
+  - Learning Path: learning-path.md
+  - Topics:
+      - "LEVEL 1: C# LANGUAGE FOUNDATIONS":
+          - C# Fundamentals: topics/01-csharp-fundamentals.md
+          - Object-Oriented Programming: topics/02-object-oriented-programming.md
+          - Advanced Type System: topics/03-advanced-type-system.md
+      - "LEVEL 2: ADVANCED C# PROGRAMMING":
+          - Collections and Data Structures: topics/04-collections-and-data-structures.md
+          - LINQ Mastery: topics/05-linq-mastery.md
+          - Delegates, Events, and Functional Programming: topics/06-delegates-events-functional-programming.md
+      - "LEVEL 3: CONCURRENCY AND ASYNCHRONOUS PROGRAMMING":
+          - Multithreading: topics/07-multithreading.md
+          - Async/Await Internals: topics/08-async-await-internals.md
+      - "LEVEL 4: MEMORY AND RUNTIME INTERNALS":
+          - .NET Memory Management: topics/09-dotnet-memory-management.md
+          - High-Performance C#: topics/10-high-performance-csharp.md
+          - CLR and Runtime Internals: topics/11-clr-runtime-internals.md
+      - "LEVEL 5: METAPROGRAMMING AND COMPILER ENGINEERING":
+          - Reflection and Metaprogramming: topics/12-reflection-metaprogramming.md
+          - Roslyn and Compiler Development: topics/13-roslyn-compiler-development.md
+      - "LEVEL 6: SOFTWARE DESIGN AND ARCHITECTURE":
+          - Design Patterns and Principles: topics/14-design-patterns-principles.md
+      - "LEVEL 7: ENTERPRISE .NET DEVELOPMENT":
+          - ASP.NET Core Mastery: topics/15-aspnet-core-mastery.md
+          - Entity Framework Core and Database Engineering: topics/16-entity-framework-core-database-engineering.md
+      - "LEVEL 8: DISTRIBUTED SYSTEMS AND CLOUD":
+          - Distributed Systems: topics/17-distributed-systems.md
+          - Cloud-Native .NET and DevOps: topics/18-cloud-native-dotnet-devops.md
+      - "LEVEL 9: SOFTWARE QUALITY AND SECURITY":
+          - Testing and Security Engineering: topics/19-testing-security-engineering.md
+      - "LEVEL 10: EXPERT AND ARCHITECT-LEVEL MASTERY":
+          - Advanced Engineering and System Design: topics/20-advanced-engineering-system-design.md
+  - Projects: projects.md
+  - References: references.md
