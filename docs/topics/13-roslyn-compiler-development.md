@@ -72,6 +72,8 @@ Emit succeeded: True
 
 Lexical analysis turns text into tokens. Each token has a kind, such as `IntKeyword` or `IdentifierToken`, and the text it covers. `DescendantTokens` walks every token in the tree in source order, including the end-of-file token that marks the end of the input.
 
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
+
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -101,6 +103,8 @@ EndOfFileToken ''
 
 The parser reports syntax errors as diagnostics on the tree. It still builds a tree for invalid code, and it marks the missing part with an empty node. This program parses an assignment with no value after the equals sign and prints each error code with its position in the source text.
 
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
+
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -122,6 +126,8 @@ CS1525 at character 12
 ### Abstract syntax trees
 
 An abstract syntax tree (AST) keeps the parts of a statement that matter to the meaning of the code and drops punctuation. Roslyn's syntax nodes form an AST. A `BinaryExpressionSyntax` node has a `Left` operand, an operator token, and a `Right` operand. The expression below is `1 + 2`, which Roslyn represents as an `AddExpression` node.
+
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
 
 ```csharp
 using Microsoft.CodeAnalysis;
@@ -153,6 +159,8 @@ Right: 2
 
 A syntax tree is lossless. `ToFullString` returns the exact input text, including spaces, line breaks, and comments, because comments and whitespace are stored as trivia on the nearest token. Code that rewrites a tree can keep the trivia or drop it, and a round trip proves that the parser lost nothing.
 
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
+
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -174,6 +182,8 @@ Single-line comments: 1
 ### Semantic models
 
 A syntax tree shows what the code looks like. A semantic model shows what the code means. It answers questions such as the type of an expression and the symbol that a name refers to. The model comes from a compilation, and it works only on syntax trees that belong to that compilation. The example asks for the type of `count * 2` before and after the implicit conversion to `long`.
+
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
 
 ```csharp
 using Microsoft.CodeAnalysis;
@@ -224,6 +234,8 @@ Converted to: long
 
 A symbol is Roslyn's model of a declared named entity, such as a type, method, property, or field. `GetDeclaredSymbol` returns the symbol for a declaration node. `GetMembers` lists the members of a type, including members that the compiler adds. The example filters out compiler-added members and the get and set accessors of the property, then sorts the rest by name.
 
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
+
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -270,6 +282,8 @@ Property: Value
 ### Compilation API
 
 The compilation API compiles code in memory and returns its diagnostics. Each diagnostic has an `Id`, a `Severity`, and a `Location`. The example compiles a method that assigns a string to an `int` and prints the error code and the line where it occurs. `GetLineSpan` returns zero-based line numbers, so the example adds 1.
+
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
 
 ```csharp
 using Microsoft.CodeAnalysis;
@@ -615,6 +629,8 @@ partial class Person
 
 A diagnostic has a `DiagnosticDescriptor` that holds its ID, title, message format, category, and default severity. `Diagnostic.Create` attaches the descriptor to a location and fills in the message arguments. Tools display the diagnostic in the editor or the build output. This example reports a class whose name does not end with `Service` and prints the diagnostic, its severity, and its message.
 
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
+
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -648,6 +664,8 @@ Message: Type 'Order' must end with 'Service'
 ### Code transformation
 
 A `CSharpSyntaxRewriter` visits each node in a tree and returns a replacement. Overriding a `Visit` method changes only the nodes of that kind, and the base method keeps the rest of the tree. This example renames the method `Total` to `ComputeTotal` and prints the result with normalized whitespace.
+
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
 
 ```csharp
 using Microsoft.CodeAnalysis;
@@ -687,6 +705,8 @@ class Program
 ### Static code analysis
 
 Static code analysis finds problems in code without running it. The compiler performs some of this work, such as flow analysis that finds unreachable statements and locals that are never read. This example compiles a method with an unused local, an unreachable statement, and a value that is assigned but never read. It then prints the warning IDs and the lines where they occur. Analyzer packages add more checks by using the same APIs.
+
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
 
 ```csharp
 using Microsoft.CodeAnalysis;
@@ -731,6 +751,8 @@ CS0219 at line 7
 
 The C# language specification defines each feature and the language version that introduced it. Roslyn parses code against a chosen `LanguageVersion`, so it reports a feature that the chosen version does not support. This example compiles a primary constructor, a C# 12 feature, under C# 11 and under C# 12. The compiler rejects the feature in the C# 11 compilation during binding, so the check runs on the compilation and not on the parse alone. Primary constructors need C# 12 (.NET 8).
 
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
+
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -768,6 +790,8 @@ CSharp12 errors: 0
 ### Compiler optimizations
 
 The compiler changes the emitted CIL when the optimization level changes. `OptimizationLevel.Release` lets the JIT compiler optimize the code and folds constant expressions. `OptimizationLevel.Debug` turns optimization off so that a debugger sees every local. The emitted assembly records this choice in a `DebuggableAttribute`. This example emits the same source under both levels, loads each assembly from memory, and reads the flag that disables optimization.
+
+Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
 
 ```csharp
 using System.Diagnostics;

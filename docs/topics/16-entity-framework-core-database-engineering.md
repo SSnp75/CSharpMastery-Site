@@ -279,7 +279,39 @@ Table name: catalog_products
 
 ### Migrations
 
-A migration is a C# class that describes one schema change, and the `dotnet ef` command generates it from the model. The `migrations add` command writes the migration files into the project. The `database update` command then applies every pending migration to the database. Its output names each migration with a timestamp prefix, so that output changes on every run. Use migrations for a database that already holds data, because `EnsureCreated` cannot apply later changes. The command below runs in a project whose `ShopContext` class has a `Product` entity and a `Data Source=shop.db` connection.
+A migration is a C# class that describes one schema change. The `dotnet ef` command generates it from the model. `Database.GetMigrations` returns the migrations that the assembly contains. This program prints that count. The project has no migration files, so the count is 0. Use migrations instead of `EnsureCreated` for a database that already holds data, because `EnsureCreated` cannot apply later changes.
+
+Requires NuGet packages `Microsoft.EntityFrameworkCore.Sqlite` version 10.0.7 and `SQLitePCLRaw.lib.e_sqlite3` version 2.1.14.
+```csharp
+using Microsoft.EntityFrameworkCore;
+
+using var db = new ShopContext();
+int migrationCount = db.Database.GetMigrations().Count();
+Console.WriteLine($"Migrations in this assembly: {migrationCount}");
+
+public class Product
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+}
+
+public class ShopContext : DbContext
+{
+    public DbSet<Product> Products => Set<Product>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options) =>
+        options.UseSqlite("DataSource=:memory:");
+}
+```
+
+**Expected output**
+
+```text
+Migrations in this assembly: 0
+```
+
+The `dotnet ef` command below creates the first migration. It runs in a project whose `ShopContext` class has a `Product` entity and a `Data Source=shop.db` connection. The `migrations add` command writes the migration files into the project. Each generated file name starts with a timestamp. The `database update` command then applies every pending migration to the database.
 
 Requires NuGet package `Microsoft.EntityFrameworkCore.Design` version 10.0.7 and the `dotnet-ef` tool version 10.0.7.
 ```powershell

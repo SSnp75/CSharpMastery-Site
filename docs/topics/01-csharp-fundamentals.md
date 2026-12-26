@@ -40,7 +40,23 @@ Namespace of List<int>: System.Collections.Generic
 
 ### .NET SDK
 
-The .NET SDK includes project templates. The `dotnet new console` command creates an SDK-style project file, and the SDK reads that file to build the program. The PowerShell commands below create a console project for .NET 10 and print its project file.
+The .NET SDK includes the compiler, the base class library, and project templates. This program prints the target framework that the SDK compiled it for and the major version of the runtime that runs it.
+
+Requires .NET 10 SDK.
+
+```csharp
+Console.WriteLine($"Target framework: {AppContext.TargetFrameworkName}");
+Console.WriteLine($"Runtime major version: {Environment.Version.Major}");
+```
+
+**Expected output**
+
+```text
+Target framework: .NETCoreApp,Version=v10.0
+Runtime major version: 10
+```
+
+The `dotnet new console` command creates an SDK-style project file, and the SDK reads that file to build the program. The PowerShell commands below create a console project for .NET 10 and print its project file.
 
 Requires .NET 10 SDK with the `dotnet` command on the PATH.
 
@@ -83,7 +99,26 @@ Major version: 10
 
 ### .NET CLI
 
-The `dotnet` CLI builds and runs projects from a terminal. The first command creates a console project, and the second command builds it and runs it. The `dotnet run` command prints the program's output, and the earlier commands print status messages that are not shown here.
+The `dotnet` CLI builds and runs projects from a terminal. This program prints the arguments it receives, so the output shows how command-line values reach a program. Run without arguments, it prints a count of zero.
+
+Requires .NET 10 SDK.
+
+```csharp
+Console.WriteLine($"Argument count: {args.Length}");
+
+for (int i = 0; i < args.Length; i++)
+{
+    Console.WriteLine($"args[{i}] = {args[i]}");
+}
+```
+
+**Expected output**
+
+```text
+Argument count: 0
+```
+
+The `dotnet run` command passes any arguments after `--` to the program. For example, `dotnet run --project CliDemo -- alpha beta` prints two `args` lines. The PowerShell commands below create a console project and run it. The first command creates the project, and the second command builds it and runs it. The `dotnet run` command prints the program's output, and the earlier commands print status messages that are not shown here.
 
 Requires .NET 10 SDK with the `dotnet` command on the PATH.
 
