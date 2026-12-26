@@ -281,7 +281,7 @@ produce 4
 consume 4
 ```
 
-### `IEnumerable<T>` vs. `IQueryable<T>`
+### IEnumerable vs. IQueryable
 
 `IEnumerable<T>` runs each operator as a delegate in your process. `IQueryable<T>` stores an expression tree in its `Expression` property, and a provider such as Entity Framework Core reads that tree to build a query for another system. This example uses `AsQueryable` to show the stored expression. The in-memory `AsQueryable` provider still runs the query in your process.
 
@@ -447,7 +447,7 @@ Count: True, evaluated 6
 
 ### LINQ with Entity Framework Core
 
-Requires NuGet package `Microsoft.EntityFrameworkCore.Sqlite` version 10.0.16.
+Requires NuGet package `Microsoft.EntityFrameworkCore.Sqlite` version 10.0.7.
 
 When an `IQueryable<T>` comes from a `DbSet<T>`, Entity Framework Core translates the query to SQL when you enumerate it. `ToQueryString` returns the SQL text without running the query. This example uses an in-memory SQLite database, so it needs no server. EF Core 10 runs on .NET 10.
 

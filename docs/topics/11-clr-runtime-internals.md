@@ -50,7 +50,7 @@ using System.Reflection;
 
 MethodInfo add = typeof(Calc).GetMethod("Add")!;
 byte[] il = add.GetMethodBody()!.GetILAsByteArray()!;
-Console.WriteLine($"IL bytes: {Convert.ToHexString(il)}");
+Console.WriteLine($"CIL bytes: {Convert.ToHexString(il)}");
 
 static class Calc
 {
@@ -61,7 +61,7 @@ static class Calc
 **Expected output**
 
 ```text
-IL bytes: 0203582A
+CIL bytes: 0203582A
 ```
 
 ### Metadata

@@ -15,7 +15,9 @@ Ten projects prove that you can apply C# beyond exercises. Each project section 
 | 9 | Cloud-Native CI/CD Platform | Docker, Kubernetes, pipelines |
 | 10 | High-Performance Message Processing Engine | Concurrency, profiling, architecture |
 
-## 1. Generic Collections Library
+## Coverage for each project
+
+### 1. Generic Collections Library
 
 Main skills: generics, data structures, equality comparers, `IEnumerable<T>` contracts.
 
@@ -25,7 +27,7 @@ Main skills: generics, data structures, equality comparers, `IEnumerable<T>` con
 - **Security:** Negative capacities are rejected. Growth is capped so that a caller cannot request an unbounded allocation. The docs state that the collection is not thread-safe.
 - **Production readiness:** A NuGet package build includes SourceLink and symbol packages. A CI workflow runs the tests on every push. A release checklist names the rollback step, which is to deprecate the bad version and republish the previous one.
 
-## 2. Custom Dependency Injection Container
+### 2. Custom Dependency Injection Container
 
 Main skills: reflection, constructor selection, service lifetimes, the Factory Method pattern.
 
@@ -35,7 +37,7 @@ Main skills: reflection, constructor selection, service lifetimes, the Factory M
 - **Security:** Assembly scanning is limited to an allow-listed set of assemblies. The container never loads an assembly from a user-supplied path. Resolution errors name the service type but not file system paths.
 - **Production readiness:** Registrations are logged at startup. A startup health check validates the full dependency graph. The rollback is to switch the composition root back to Microsoft's container, which needs a one-line change.
 
-## 3. Asynchronous Web Crawler
+### 3. Asynchronous Web Crawler
 
 Main skills: async/await, `HttpClient`, `Channel<T>`, cancellation.
 
@@ -45,7 +47,7 @@ Main skills: async/await, `HttpClient`, `Channel<T>`, cancellation.
 - **Security:** The crawler reads `robots.txt` and applies a per-host rate limit. It accepts only `http` and `https` URLs, blocks private and loopback address ranges to prevent server-side request forgery, and caps response size.
 - **Production readiness:** Logs record each URL with its status code. Metrics report queue depth and error rate. A checkpoint file lets a crashed crawl resume. A runbook describes how to stop a crawl safely.
 
-## 4. High-Performance File Parser
+### 4. High-Performance File Parser
 
 Main skills: `Span<T>`, `ReadOnlySpan<T>`, `ArrayPool<T>`, memory optimization.
 
@@ -55,7 +57,7 @@ Main skills: `Span<T>`, `ReadOnlySpan<T>`, `ArrayPool<T>`, memory optimization.
 - **Security:** Maximum field length and row length are enforced to prevent memory exhaustion. A malformed quote raises an error that gives the line number and not the file contents.
 - **Production readiness:** A command-line tool returns distinct exit codes for success, bad input, and I/O failure. It logs progress every 100,000 rows. Streaming keeps memory flat for large files. A corpus of test files is kept in source control.
 
-## 5. Custom LINQ Query Engine
+### 5. Custom LINQ Query Engine
 
 Main skills: expression trees, `IQueryable<T>`, expression visitors, query translation.
 
@@ -65,7 +67,7 @@ Main skills: expression trees, `IQueryable<T>`, expression visitors, query trans
 - **Security:** Captured values are sent as parameters and never concatenated into a command string. A test passes strings that look like injected SQL and checks that they arrive unchanged as parameter values.
 - **Production readiness:** Translated queries are logged at debug level. Evaluation has a timeout. A configuration flag switches the application back to LINQ to Objects.
 
-## 6. Roslyn Static Code Analyzer
+### 6. Roslyn Static Code Analyzer
 
 Main skills: syntax trees, semantic models, diagnostics, code fixes, analyzer packaging.
 
@@ -75,7 +77,7 @@ Main skills: syntax trees, semantic models, diagnostics, code fixes, analyzer pa
 - **Security:** The analyzer never executes the code it analyzes and never reads files outside the project. A threat model describes the risk of a malicious analyzer package.
 - **Production readiness:** Rule severity is configurable in `.editorconfig`. A CI job runs the analyzers and fails on new errors. Rule IDs are versioned, so a consumer can roll back by pinning the previous package version.
 
-## 7. Enterprise Banking API
+### 7. Enterprise Banking API
 
 Main skills: ASP.NET Core, Entity Framework Core, authentication, authorization, security.
 
@@ -85,7 +87,7 @@ Main skills: ASP.NET Core, Entity Framework Core, authentication, authorization,
 - **Security:** Users authenticate with JWT bearer tokens issued through OpenID Connect. Policy-based authorization limits each user to their own accounts. Login is rate limited. Passwords are hashed by ASP.NET Core Identity, and connection secrets come from Azure Key Vault or user secrets.
 - **Production readiness:** Health checks cover the database. Logs carry a correlation ID on every request. OpenTelemetry traces cover each request. A deploy script takes a database backup before it applies EF Core migrations, and a documented restore test confirms that the backup works.
 
-## 8. Distributed E-Commerce Platform
+### 8. Distributed E-Commerce Platform
 
 Main skills: microservices, message brokers, sagas, the outbox pattern.
 
@@ -95,7 +97,7 @@ Main skills: microservices, message brokers, sagas, the outbox pattern.
 - **Security:** Services authenticate to each other with tokens. Each service has broker credentials limited to its own queues. Container images contain no secrets.
 - **Production readiness:** Docker Compose runs the full system locally. Kubernetes manifests define health probes for each service. Distributed tracing links each order across services. An alert fires when a dead-letter queue grows, and a runbook explains how to replay dead-lettered messages.
 
-## 9. Cloud-Native CI/CD Platform
+### 9. Cloud-Native CI/CD Platform
 
 Main skills: Docker, Kubernetes, Helm, pipeline design, Infrastructure as Code.
 
@@ -105,7 +107,7 @@ Main skills: Docker, Kubernetes, Helm, pipeline design, Infrastructure as Code.
 - **Security:** Images are scanned for known vulnerabilities and signed before they are pushed. Secrets are read from Azure Key Vault and not stored as pipeline variables. Containers run as a non-root user.
 - **Production readiness:** Helm values select a blue-green or canary rollout. Prometheus alerts fire on failed deployments. A Grafana dashboard shows deployment health. A rollback redeploys the previous image digest, and the team tests that rollback on a schedule.
 
-## 10. High-Performance Message Processing Engine
+### 10. High-Performance Message Processing Engine
 
 Main skills: concurrency, profiling, architecture, backpressure.
 

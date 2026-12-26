@@ -1,0 +1,14 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "B1",
+      "severity": "blocking",
+      "file": "c:/Projects/CSharpMastery-Site/docs/references.md",
+      "location": "line 6, list item 'C# Programming Concepts'",
+      "problem": "The link https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/ returns HTTP 404 (checked by GET in this review). The plan (assumption 8) specifies the concepts page, which the plan records as resolving.",
+      "fix": "Replace the URL with https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/ (returns HTTP 200, page title 'C# Programming Concepts')."
+    }
+  ],
+  "reviewDoc": "c:/Projects/CSharpMastery-Site/.agents/tasks/csharp-mastery/review.md"
+}

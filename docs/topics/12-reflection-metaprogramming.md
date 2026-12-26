@@ -524,7 +524,7 @@ FullName
 - Compiling an expression tree inside a loop. `Compile` generates code each time it runs. Symptom: a loop slows down, and the process allocates heavily. Fix: compile once, store the delegate, and reuse it.
 - Using `dynamic` where a static type fits. Member errors appear only when the code runs. Symptom: a `RuntimeBinderException` in production for a misspelled member. Fix: use the static type, and reserve `dynamic` for interop or late-bound data.
 - Passing a type name to reflection that the trimmer removed. `Type.GetType` with a string finds nothing after trimming. Symptom: `null` returned in a publish build, but correct output under `dotnet run`. Fix: annotate the parameter with `DynamicallyAccessedMembers`, or use `typeof` so the trimmer sees the reference.
-- Emitting IL that leaves the wrong number of values on the stack. The runtime rejects the code when it runs. Symptom: an `InvalidProgramException` when the delegate or method is first called. Fix: count the stack effect of each instruction and end every path with `ret` that matches the return type.
+- Emitting CIL that leaves the wrong number of values on the stack. The runtime rejects the code when it runs. Symptom: an `InvalidProgramException` when the delegate or method is first called. Fix: count the stack effect of each instruction and end every path with `ret` that matches the return type.
 
 ## Mastery challenge
 
