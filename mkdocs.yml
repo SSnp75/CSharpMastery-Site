@@ -1,6 +1,8 @@
 site_name: C# Mastery
 theme:
   name: material
+  features:
+    - navigation.footer
 markdown_extensions:
   - admonition
   - pymdownx.details
