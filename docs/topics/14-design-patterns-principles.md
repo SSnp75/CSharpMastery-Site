@@ -1366,7 +1366,6 @@ Order placed
 Dependency injection gives a class the objects it needs through its constructor, so the class does not create or look up its own dependencies. A container registers which implementation satisfies each interface and builds the object graph. This example uses `Microsoft.Extensions.DependencyInjection`, which is the container that ASP.NET Core uses. The container resolves `ReportService` and supplies the `PoliteGreeter` that the service needs.
 
 Requires NuGet package `Microsoft.Extensions.DependencyInjection` version 10.0.0.
-
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 

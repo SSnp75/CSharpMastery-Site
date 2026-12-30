@@ -43,7 +43,6 @@ Namespace of List<int>: System.Collections.Generic
 The .NET SDK includes the compiler, the base class library, and project templates. This program prints the target framework that the SDK compiled it for and the major version of the runtime that runs it.
 
 Requires .NET 10 SDK.
-
 ```csharp
 Console.WriteLine($"Target framework: {AppContext.TargetFrameworkName}");
 Console.WriteLine($"Runtime major version: {Environment.Version.Major}");
@@ -59,7 +58,6 @@ Runtime major version: 10
 The `dotnet new console` command creates an SDK-style project file, and the SDK reads that file to build the program. The PowerShell commands below create a console project for .NET 10 and print its project file.
 
 Requires .NET 10 SDK with the `dotnet` command on the PATH.
-
 ```powershell
 dotnet new console --framework net10.0 --name SdkDemo --output SdkDemo
 Get-Content SdkDemo/SdkDemo.csproj
@@ -102,7 +100,6 @@ Major version: 10
 The `dotnet` CLI builds and runs projects from a terminal. This program prints the arguments it receives, so the output shows how command-line values reach a program. Run without arguments, it prints a count of zero.
 
 Requires .NET 10 SDK.
-
 ```csharp
 Console.WriteLine($"Argument count: {args.Length}");
 
@@ -121,7 +118,6 @@ Argument count: 0
 The `dotnet run` command passes any arguments after `--` to the program. For example, `dotnet run --project CliDemo -- alpha beta` prints two `args` lines. The PowerShell commands below create a console project and run it. The first command creates the project, and the second command builds it and runs it. The `dotnet run` command prints the program's output, and the earlier commands print status messages that are not shown here.
 
 Requires .NET 10 SDK with the `dotnet` command on the PATH.
-
 ```powershell
 dotnet new console --framework net10.0 --name CliDemo --output CliDemo
 dotnet run --project CliDemo

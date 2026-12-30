@@ -28,7 +28,6 @@ CSharpCompilation <compilation-name> = CSharpCompilation.Create(<assembly-name>,
 Roslyn exposes the compiler as a set of objects. A `CSharpCompilation` holds the syntax trees, the references, and the options for one build. This program creates a compilation from one source file, counts its parts, and emits it to a memory stream. The `Main` method is empty because the compilation references only the core library, which lacks `System.Console`. Raw string literals need C# 11 (.NET 7).
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -73,7 +72,6 @@ Emit succeeded: True
 Lexical analysis turns text into tokens. Each token has a kind, such as `IntKeyword` or `IdentifierToken`, and the text it covers. `DescendantTokens` walks every token in the tree in source order, including the end-of-file token that marks the end of the input.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -104,7 +102,6 @@ EndOfFileToken ''
 The parser reports syntax errors as diagnostics on the tree. It still builds a tree for invalid code, and it marks the missing part with an empty node. This program parses an assignment with no value after the equals sign and prints each error code with its position in the source text.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -128,7 +125,6 @@ CS1525 at character 12
 An abstract syntax tree (AST) keeps the parts of a statement that matter to the meaning of the code and drops punctuation. Roslyn's syntax nodes form an AST. A `BinaryExpressionSyntax` node has a `Left` operand, an operator token, and a `Right` operand. The expression below is `1 + 2`, which Roslyn represents as an `AddExpression` node.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -160,7 +156,6 @@ Right: 2
 A syntax tree is lossless. `ToFullString` returns the exact input text, including spaces, line breaks, and comments, because comments and whitespace are stored as trivia on the nearest token. Code that rewrites a tree can keep the trivia or drop it, and a round trip proves that the parser lost nothing.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -184,7 +179,6 @@ Single-line comments: 1
 A syntax tree shows what the code looks like. A semantic model shows what the code means. It answers questions such as the type of an expression and the symbol that a name refers to. The model comes from a compilation, and it works only on syntax trees that belong to that compilation. The example asks for the type of `count * 2` before and after the implicit conversion to `long`.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -235,7 +229,6 @@ Converted to: long
 A symbol is Roslyn's model of a declared named entity, such as a type, method, property, or field. `GetDeclaredSymbol` returns the symbol for a declaration node. `GetMembers` lists the members of a type, including members that the compiler adds. The example filters out compiler-added members and the get and set accessors of the property, then sorts the rest by name.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -284,7 +277,6 @@ Property: Value
 The compilation API compiles code in memory and returns its diagnostics. Each diagnostic has an `Id`, a `Severity`, and a `Location`. The example compiles a method that assigns a string to an `int` and prints the error code and the line where it occurs. `GetLineSpan` returns zero-based line numbers, so the example adds 1.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -323,7 +315,6 @@ CS0029: line 5
 A Roslyn analyzer reads the code and reports diagnostics without changing it. This analyzer reports `==` comparisons with an empty string literal and suggests `string.IsNullOrEmpty`. It registers for one syntax kind, `EqualsExpression`, so Roslyn calls it only for that kind of node. The example runs the analyzer on a compilation with `WithAnalyzers` and prints each diagnostic. Analyzers can also ship as a class library referenced by other projects. The in-process form shown here gives the same diagnostics without a second project. The `#pragma` line turns off rules RS1036, RS1041, and RS2008. The SDK reports them for an analyzer class that lives in an executable and targets .NET 10, and they do not affect the diagnostics this program prints.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 #pragma warning disable RS1036, RS1041, RS2008
 using System.Collections.Immutable;
@@ -399,7 +390,6 @@ CM0001 at line 3: Use string.IsNullOrEmpty instead of comparing with ""
 A code fix is a `CodeFixProvider` that turns a diagnostic into an edit. The provider names the diagnostic IDs it handles, finds the syntax node under the diagnostic span, and registers a `CodeAction`. Applying the action returns a new document. This example rewrites `text == ""` to `string.IsNullOrEmpty(text)` in an `AdhocWorkspace`, applies the operation, and prints the updated source.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp.Workspaces` version 5.13.0.
-
 ```csharp
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
@@ -504,7 +494,6 @@ class Program
 A source generator adds source files to a compilation before the compiler binds it. The generated files are compiled with the rest of the code, so other code can refer to the new types. This generator adds a static class in a post-initialization step. The driver runs the generator on the compilation and reports the new syntax tree count, the error count, and whether the generated type exists. The `#pragma` line turns off rules RS1036 and RS1041. The SDK reports them for any generator class in a project that targets .NET 10, and this program runs the generator in-process, so they do not apply.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 #pragma warning disable RS1036, RS1041
 using System.Collections.Immutable;
@@ -556,7 +545,6 @@ Generated type found: True
 An incremental generator builds a pipeline from providers. Roslyn caches each value in the pipeline, so when a file changes, only the steps that depend on that file run again. `ForAttributeWithMetadataName` finds every type that has a given attribute, and `RegisterSourceOutput` emits a file for each match. The example marks `Person` with an attribute, runs the generator, and prints the file names and text of the generated sources. The post-initialization step adds the attribute class itself, so it appears as the first generated file. The `#pragma` line turns off rules RS1036 and RS1041 for the same reason as the previous example.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 #pragma warning disable RS1036, RS1041
 using Microsoft.CodeAnalysis;
@@ -630,7 +618,6 @@ partial class Person
 A diagnostic has a `DiagnosticDescriptor` that holds its ID, title, message format, category, and default severity. `Diagnostic.Create` attaches the descriptor to a location and fills in the message arguments. Tools display the diagnostic in the editor or the build output. This example reports a class whose name does not end with `Service` and prints the diagnostic, its severity, and its message.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -666,7 +653,6 @@ Message: Type 'Order' must end with 'Service'
 A `CSharpSyntaxRewriter` visits each node in a tree and returns a replacement. Overriding a `Visit` method changes only the nodes of that kind, and the base method keeps the rest of the tree. This example renames the method `Total` to `ComputeTotal` and prints the result with normalized whitespace.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -707,7 +693,6 @@ class Program
 Static code analysis finds problems in code without running it. The compiler performs some of this work, such as flow analysis that finds unreachable statements and locals that are never read. This example compiles a method with an unused local, an unreachable statement, and a value that is assigned but never read. It then prints the warning IDs and the lines where they occur. Analyzer packages add more checks by using the same APIs.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -752,7 +737,6 @@ CS0219 at line 7
 The C# language specification defines each feature and the language version that introduced it. Roslyn parses code against a chosen `LanguageVersion`, so it reports a feature that the chosen version does not support. This example compiles a primary constructor, a C# 12 feature, under C# 11 and under C# 12. The compiler rejects the feature in the C# 11 compilation during binding, so the check runs on the compilation and not on the parse alone. Primary constructors need C# 12 (.NET 8).
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -792,7 +776,6 @@ CSharp12 errors: 0
 The compiler changes the emitted CIL when the optimization level changes. `OptimizationLevel.Release` lets the JIT compiler optimize the code and folds constant expressions. `OptimizationLevel.Debug` turns optimization off so that a debugger sees every local. The emitted assembly records this choice in a `DebuggableAttribute`. This example emits the same source under both levels, loads each assembly from memory, and reads the flag that disables optimization.
 
 Requires NuGet package `Microsoft.CodeAnalysis.CSharp` version 5.13.0.
-
 ```csharp
 using System.Diagnostics;
 using System.Reflection;

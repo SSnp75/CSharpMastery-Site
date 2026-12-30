@@ -416,10 +416,9 @@ reading 41
 
 ### Reactive Extensions (Rx)
 
-Requires NuGet package `System.Reactive` version 7.0.0.
-
 Reactive Extensions (Rx) provides `IObservable<T>` operators such as `Where`, `Select`, and `Subscribe`, which are LINQ-style methods for event streams. A `Subject<T>` accepts values with `OnNext` and forwards them to its subscribers. Dispose the subscription when a consumer stops listening.
 
+Requires NuGet package `System.Reactive` version 7.0.0.
 ```csharp
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
