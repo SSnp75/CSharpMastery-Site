@@ -449,7 +449,7 @@ Count: True, evaluated 6
 
 When an `IQueryable<T>` comes from a `DbSet<T>`, Entity Framework Core translates the query to SQL when you enumerate it. `ToQueryString` returns the SQL text without running the query. This example uses an in-memory SQLite database, so it needs no server. EF Core 10 runs on .NET 10.
 
-Requires NuGet package `Microsoft.EntityFrameworkCore.Sqlite` version 10.0.7.
+Requires NuGet packages `Microsoft.EntityFrameworkCore.Sqlite` version 10.0.7 and `SQLitePCLRaw.lib.e_sqlite3` version 2.1.14.
 ```csharp
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
